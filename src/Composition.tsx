@@ -16,6 +16,12 @@ const GITHUB_COLORS = {
   gradientEnd: "#0d1117",
 };
 
+// Deterministic per-index pseudo-random (render-safe: same value every frame).
+const seeded = (seed: number): number => {
+  const x = Math.sin(seed * 12.9898) * 43758.5453
+  return x - Math.floor(x)
+}
+
 // Animated background particles
 const Particle: React.FC<{ delay: number; size: number; x: number; y: number }> = ({ delay, size, x, y }) => {
   const frame = useCurrentFrame();
@@ -123,9 +129,9 @@ const HeroSection: React.FC = () => {
           <Particle
             key={i}
             delay={i * 5}
-            size={Math.random() * 4 + 2}
-            x={Math.random() * 100}
-            y={Math.random() * 100}
+            size={seeded(i) * 4 + 2}
+            x={seeded(i + 1) * 100}
+            y={seeded(i + 2) * 100}
           />
         ))}
       </div>
@@ -380,7 +386,7 @@ export const MyComposition: React.FC = () => {
       }}
     >
       {/* Hero Section (0-120 frames / 0-4 seconds) */}
-      <Sequence from={0} durationInFrames={120}>
+      <Sequence durationInFrames={120}>
         <HeroSection />
       </Sequence>
       
