@@ -245,3 +245,12 @@ UNLICENSED
   <img src="https://img.shields.io/badge/Made%20with-Remotion%204.0.481-58a6ff?style=flat" alt="Remotion Version" />
   <img src="https://img.shields.io/badge/React-19.2.3-61dafb?style=flat" alt="React Version" />
 </p>
+
+[![CI](https://github.com/svg153/remotion-test/actions/workflows/ci.yml/badge.svg)](https://github.com/svg153/remotion-test/actions/workflows/ci.yml)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C[React composition] --> R[Remotion render] --> V[Video output]
+```
